@@ -5,16 +5,24 @@ import Container from '@/components/Container/Container';
 import Heading from '@/components/Heading/Heading';
 
 import css from './page.module.css';
+import ExchangeForm from '@/components/ExchangeForm/ExchangeForm';
+import { useCurrencyStore } from '@/lib/stores/currencyStore';
+import Loader from '@/components/Loader/Loader';
+import ExchangeInfo from '@/components/ExchangeInfo/ExchangeInfo';
 
 export default function Home() {
-  const isError = false;
+  const isError = useCurrencyStore((state) => state.isError);
+  const isLoading = useCurrencyStore((state) => state.isLoading);
+  const exchengeInfo = useCurrencyStore((state) => state.exchengeInfo);
 
   return (
     <main className={css.main}>
       <Section>
         <Container>
-          <Heading info title="What currencies do you want to exchange?🙂" />
-
+          <ExchangeForm />
+          {!isError && !exchengeInfo && <Heading info title="What currencies do you want to exchange?🙂" />}
+          {exchengeInfo && <ExchangeInfo {...exchengeInfo} />}
+          {isLoading && <Loader/>}
           {isError && (
             <Heading
               error

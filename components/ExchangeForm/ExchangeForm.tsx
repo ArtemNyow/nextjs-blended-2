@@ -3,10 +3,20 @@
 import { RiExchangeDollarFill } from 'react-icons/ri';
 
 import styles from './ExchangeForm.module.css';
+import { useCurrencyStore } from '@/lib/stores/currencyStore';
+import { exchangeCurrency } from '@/lib/service/exchangeAPI';
 
 export default function ExchangeForm() {
+  const setExchengeInfo = useCurrencyStore((state) => state.setExchengeInfo);
+
+  const handleSubmit = async (formData:FormData) => {
+    const value = formData.get('currency') as string;
+    const [amount, from, , to] = value.split(' ');
+    const data = await exchangeCurrency({ from, amount, to });
+    setExchengeInfo(data);
+  } 
   return (
-    <form className={styles.form}>
+    <form className={styles.form} action={handleSubmit}>
       <button className={styles.button} type="submit">
         <RiExchangeDollarFill className={styles.icon} />
       </button>
